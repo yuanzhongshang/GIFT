@@ -46,7 +46,7 @@ h1 {
   font-weight: normal;
   line-height: 1.1em;
   padding-bottom: 2px;
-  border-bottom: 3px solid;
+  border-bottom: 3px solid #A9C8C2;
 }
 
 h2 {
@@ -61,12 +61,9 @@ h3, h4, h5, h6 {
   font-size:115%;
 } /* not expecting to dive deeper than four levels on a single page */
 
-/* links are simply blue, hovering slightly less blue */
-/*a { color: #1a81c2; }
-a:active { outline: none; }
-a:visited { color: #1a81c2; }
-a:hover { color: #4c94c2; }
-*/
+a { color: #386B70; }
+a:visited { color: #386B70; }
+a:hover { color: #8F4F34; }
 
 pre, img {
   max-width: 100%;
