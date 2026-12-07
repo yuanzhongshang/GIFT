@@ -99,7 +99,7 @@ pre_process_summary <- function(eQTLfilelocation, eQTLLDfile, GWASfile, GWASLDfi
   eQTLfile <- list.files(eQTLfilelocation)
   eQTLgene <- gsub("eQTL","",eQTLfile)
   split_character <- "."
-  gene <- unique(sub("\\.[^.]*$", "", eQTLgene))
+  gene <- unique(sub("\\.[^.]*$", "", eQTLgene))|> sort()
   pindexcum <- c(0,cumsum(pindex))
   n1 <- NULL
   
@@ -107,7 +107,7 @@ pre_process_summary <- function(eQTLfilelocation, eQTLLDfile, GWASfile, GWASLDfi
   eQTLz <- NULL
   for(i in 1:length(gene)){
     cat(gene[i],":\n")
-    eQTLdata=read.table(eQTLfile[i],header = T)
+    eQTLdata = read.table(paste0("eQTL", gene[i], ".txt"), header = T)
     eQTLz1 <- rep(0,length(snplist))
     ##plink format
     if(sum(colnames(eQTLdata) %in% "T")!=0){
